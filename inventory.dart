@@ -3,50 +3,78 @@ import 'dart:io';
 void main() {
   List<String> names = [];
   List<double> prices = [];
-  List<int> quantities = [];
+  List<int> stocks = [];
+
+  // Sample products
+  names.add("Laptop");
+  prices.add(45000);
+  stocks.add(10);
+  
+  names.add("Mouse");
+  prices.add(500);
+  stocks.add(25);
+  
+  names.add("Keyboard");
+  prices.add(1200);
+  stocks.add(15);
+
+  print("\nINVENTORY SYSTEM");
+  print("Welcome! Sample products are ready.");
+
 
   while (true) {
-    print('\n===== INVENTORY MENU =====');
-    print('1. Add Product');
-    print('2. View Products');
-    print('3. Sell Product');
-    print('4. Exit');
-    stdout.write('Enter choice: ');
+    print(" MENU ");
+    print("1. Add Product");
+    print("2. View Products");
+    print("3. Sell Product");
+    print("4. Exit");
+    print("--------------------------");
+    stdout.write("Enter choice: ");
     String choice = stdin.readLineSync()!;
+    print("");
 
-    if (choice == '1') {
-      stdout.write('Product name: ');
+    // ADD PRODUCT
+    if (choice == "1") {
+      print(" ADD PRODUCT ");
+      stdout.write("Enter product name: ");
       String name = stdin.readLineSync()!;
-      stdout.write('Price: ');
+      stdout.write("Enter price: ");
       double price = double.parse(stdin.readLineSync()!);
-      stdout.write('Quantity: ');
+      stdout.write("Enter quantity: ");
       int qty = int.parse(stdin.readLineSync()!);
 
       names.add(name);
       prices.add(price);
-      quantities.add(qty);
-      print('✅ Product added!');
+      stocks.add(qty);
+      print("✅ Product added successfully!\n");
     }
-    else if (choice == '2') {
+
+    // VIEW PRODUCTS
+    else if (choice == "2") {
       if (names.isEmpty) {
-        print('No products yet.');
+        print("No products available.\n");
       } else {
-        print('\n--- PRODUCT LIST ---');
+        print(" PRODUCT LIST ");
         for (int i = 0; i < names.length; i++) {
-          print('${i+1}. ${names[i]} - ₱${prices[i]} - Stock: ${quantities[i]}');
+          print("${i+1}. ${names[i]} | Price: ₱${prices[i]} | Stock: ${stocks[i]}");
         }
+        print("");
       }
     }
-    else if (choice == '3') {
+
+    // SELL PRODUCT
+    else if (choice == "3") {
       if (names.isEmpty) {
-        print('No products to sell.');
+        print("No products to sell.\n");
         continue;
       }
 
-      stdout.write('Product name to sell: ');
+      print(" SELL PRODUCT ");
+      stdout.write("Enter product name: ");
       String search = stdin.readLineSync()!;
 
-      int? index;
+      // Find product
+      int index = -1;
       for (int i = 0; i < names.length; i++) {
         if (names[i].toLowerCase() == search.toLowerCase()) {
           index = i;
@@ -54,27 +82,31 @@ void main() {
         }
       }
 
-      if (index == null) {
-        print('Product not found.');
+      if (index == -1) {
+        print(" Product not found!\n");
         continue;
       }
 
-      stdout.write('Quantity to sell: ');
+      stdout.write("Enter quantity to sell: ");
       int sellQty = int.parse(stdin.readLineSync()!);
 
-      if (quantities[index] >= sellQty) {
-        quantities[index] -= sellQty;
-        print('✅ Sold $sellQty. Remaining: ${quantities[index]}');
+      if (stocks[index] >= sellQty) {
+        stocks[index] -= sellQty;
+        print("✅ Sold $sellQty ${names[index]}. Remaining stock: ${stocks[index]}\n");
       } else {
-        print('❌ Insufficient stock! Only ${quantities[index]} left.');
+        print(" Insufficient stock! Only ${stocks[index]} left.\n");
       }
     }
-    else if (choice == '4') {
-      print('Goodbye!');
+
+  
+    else if (choice == "4") {
+      print("Thank you for using Inventory System. Goodbye!\n");
       break;
     }
+
+
     else {
-      print('Invalid choice. Try again.');
+      print(" Invalid choice. Please enter 1-4 only.\n");
     }
   }
 }
